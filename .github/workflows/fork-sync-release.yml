@@ -10,8 +10,8 @@ name: Fork Sync and Build Release
 
 on:
   schedule:
-    # 每小时第 23 分钟检查一次上游（GitHub 定时任务在高峰期可能延迟）
-    - cron: '23 * * * *'
+    # 1小时第 23 分钟检查一次上游（GitHub 定时任务在高峰期可能延迟）
+    - cron: '23 1 * * *'
   workflow_dispatch:
     inputs:
       force_build:
