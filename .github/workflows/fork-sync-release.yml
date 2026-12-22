@@ -42,6 +42,7 @@ jobs:
     outputs:
       updated: ${{ steps.sync.outputs.updated }}
       sha: ${{ steps.sync.outputs.sha }}
+      upstream_sha: ${{ steps.sync.outputs.upstream_sha }}
 
     steps:
       - name: Checkout fork main
@@ -68,6 +69,7 @@ jobs:
           UPSTREAM_SHA=$(git rev-parse "upstream/${UPSTREAM_BRANCH}")
           echo "fork HEAD    : $OLD_SHA"
           echo "upstream HEAD: $UPSTREAM_SHA"
+          echo "upstream_sha=$UPSTREAM_SHA" >> "$GITHUB_OUTPUT"
 
           if git merge-base --is-ancestor "$UPSTREAM_SHA" HEAD; then
             echo "Already up to date with upstream."
@@ -326,6 +328,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SHA: ${{ needs.sync.outputs.sha }}
+          UPSTREAM_SHA: ${{ needs.sync.outputs.upstream_sha }}
           REPO: ${{ github.repository }}
           TAG: ${{ env.RELEASE_TAG }}
           TITLE: ${{ env.RELEASE_TITLE }}
@@ -339,8 +342,8 @@ jobs:
           NOTES=$(cat <<EOF
           自动从上游 [XTLS/Xray-core](https://github.com/XTLS/Xray-core) 的 \`main\` 同步并构建。
 
-          - 源码提交（fork main）：\`${SHA}\`
-          - 上游对应提交：https://github.com/XTLS/Xray-core/commit/${SHA}
+          - 上游源码提交：\`${UPSTREAM_SHA}\` — https://github.com/XTLS/Xray-core/commit/${UPSTREAM_SHA}
+          - 本次构建的 fork main 提交：\`${SHA}\` — ${GITHUB_SERVER_URL}/${REPO}/commit/${SHA}
           - 触发方式：\`${EVENT_NAME}\`
           - 工作流运行：${GITHUB_SERVER_URL}/${REPO}/actions/runs/${GITHUB_RUN_ID}
           - 构建时间（UTC）：$(date -u +'%Y-%m-%d %H:%M:%S')
