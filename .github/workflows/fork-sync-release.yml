@@ -104,10 +104,10 @@ jobs:
           mkdir -p resources
           curl -fsSL --retry 5 --retry-delay 5 \
             -o resources/geoip.dat \
-            https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geoip-lite.dat
+            https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geoip/geoip-lite.dat
           curl -fsSL --retry 5 --retry-delay 5 \
             -o resources/geosite.dat \
-            https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geosite.dat
+            https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geosite/geosite.dat
 
       - name: Download Wintun
         run: |
