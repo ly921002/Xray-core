@@ -3,19 +3,19 @@ name: Fork Sync and Build Release
 # 上游 XTLS/Xray-core 的 main 有新提交时：
 #   1) 把本 fork 的 main rebase 到上游 main 上并 force-push（只保留本仓库的 CI 文件提交）
 #   2) 用 Go 交叉编译上游全部发布目标
-#   3) 把产物更新到滚动预发布 Release: main-latest
+#   3) 把产物更新到滚动预发布 Release: latest
 #
 # GITHUB_TOKEN 推送产生的 push 事件不会再次触发 workflow，
 # 所以 sync / build / release 放在同一个 workflow 里用 needs 串联。
 
 on:
   schedule:
-    # 1小时第 23 分钟检查一次上游（GitHub 定时任务在高峰期可能延迟）
+    # 每天 01:23 UTC（北京时间 09:23）检查一次上游（GitHub 定时任务在高峰期可能延迟）
     - cron: '23 1 * * *'
   workflow_dispatch:
     inputs:
       force_build:
-        description: '上游无新提交时也强制重新构建并更新 main-latest'
+        description: '上游无新提交时也强制重新构建并更新 latest'
         required: false
         default: false
         type: boolean
