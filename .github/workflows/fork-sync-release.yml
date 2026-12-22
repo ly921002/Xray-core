@@ -30,7 +30,7 @@ permissions:
 env:
   UPSTREAM_REPO: XTLS/Xray-core
   UPSTREAM_BRANCH: main
-  RELEASE_TAG: latest
+  RELEASE_TAG: main-latest
   RELEASE_TITLE: Xray-core main 自动构建（rolling）
 
 jobs:
